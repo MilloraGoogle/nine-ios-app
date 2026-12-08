@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>9.</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="logo">9.</div>
+      <div>
+        <h1>9.</h1>
+        <p>THE SLIDING PUZZLE</p>
+      </div>
+    </div>
+
+    <div class="header-buttons">
+      <button class="mode-button" id="modeButton">🌙 Dark</button>
+      <button class="shop-open" id="shopButton">🛍️ Shop</button>
+    </div>
+  </header>
+
+  <section class="profile">
+    <div>
+      <span class="muted">YOUR RATING</span>
+      <div class="rating" id="elo">0</div>
+      <span class="rank" id="rank">Genius</span>
+    </div>
+    <div class="coin-display">
+      🪙 <span id="coins">0</span>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <span>⏱️ TIME</span>
+      <strong id="timer">00:00</strong>
+    </div>
+    <div class="stat">
+      <span>👟 MOVES</span>
+      <strong id="moves">0</strong>
+    </div>
+    <div class="stat">
+      <span>🏁 ROUND</span>
+      <strong id="round">1</strong>
+    </div>
+  </section>
+
+  <main>
+    <div class="board-heading">
+      <div>
+        <h2>THE PUZZLE</h2>
+        <p>Arrange the numbers in order.</p>
+      </div>
+      <span class="level" id="level">3 × 3</span>
+    </div>
+
+    <div id="board" class="board"></div>
+
+    <div class="message" id="message">
+      Good luck. You're gonna need it.
+    </div>
+
+    <div class="game-buttons">
+      <button id="newGame">↻ New Game</button>
+      <button id="hintButton">💡 Use Hint</button>
+    </div>
+  </main>
+
+  <footer>
+    <span>9. PUZZLE GAME</span>
+    <span>© 2026 9. All rights reserved.</span>
+  </footer>
+</div>
+
+<!-- SHOP POPUP -->
+<div class="shop-overlay hidden" id="shopOverlay">
+  <section class="shop">
+    <div class="shop-heading">
+      <div>
+        <h2>🛍️ Theme Shop</h2>
+        <p>Make your puzzle yours.</p>
+      </div>
+      <button id="closeShop" class="close-button">✕</button>
+    </div>
+
+    <div class="shop-balance">
+      🪙 <span id="shopCoins">0</span> coins
+    </div>
+
+    <h3>🎨 THEMES</h3>
+    <div class="shop-grid">
+      <div class="shop-item">
+        <div class="theme-preview purple-preview"></div>
+        <b>Purple</b>
+        <small>Default theme</small>
+        <button class="theme-action" data-theme="purple">Equip</button>
+      </div>
+
+      <div class="shop-item">
+        <div class="theme-preview blue-preview"></div>
+        <b>Ocean Blue</b>
+        <small>100 coins</small>
+        <button class="theme-action" data-theme="blue">Buy</button>
+      </div>
+
+      <div class="shop-item">
+        <div class="theme-preview pink-preview"></div>
+        <b>Bubblegum</b>
+        <small>150 coins</small>
+        <button class="theme-action" data-theme="pink">Buy</button>
+      </div>
+
+      <div class="shop-item">
+        <div class="theme-preview green-preview"></div>
+        <b>Emerald</b>
+        <small>200 coins</small>
+        <button class="theme-action" data-theme="green">Buy</button>
+      </div>
+
+      <div class="shop-item">
+        <div class="theme-preview sunset-preview"></div>
+        <b>Sunset</b>
+        <small>250 coins</small>
+        <button class="theme-action" data-theme="sunset">Buy</button>
+      </div>
+
+      <div class="shop-item">
+        <div class="theme-preview midnight-preview"></div>
+        <b>Midnight</b>
+        <small>350 coins</small>
+        <button class="theme-action" data-theme="midnight">Buy</button>
+      </div>
+
+      <div class="shop-item">
+        <div class="theme-preview gold-preview"></div>
+        <b>Gold</b>
+        <small>500 coins</small>
+        <button class="theme-action" data-theme="gold">Buy</button>
+      </div>
+    </div>
+
+    <h3>✨ POWER-UPS</h3>
+    <div class="powerup">
+      <div>
+        <b>💡 Puzzle Hint</b>
+        <small>Get help with your next move.</small>
+      </div>
+      <button id="buyHint">Buy · 30 🪙</button>
+    </div>
+
+    <p class="hint-count">Your hints: <b id="hintCount">0</b></p>
+  </section>
+</div>
+<script src="./script.js"></script>
+</body>
+</html>
