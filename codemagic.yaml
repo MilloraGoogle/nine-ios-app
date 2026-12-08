@@ -1,0 +1,32 @@
+workflows:
+  ios-unsigned-ipa:
+    name: Build Unsigned iOS IPA
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    environment:
+      node: latest
+      xcode: latest
+    scripts:
+      - name: Install npm dependencies
+        script: |
+          npm install
+      - name: Sync Capacitor iOS
+        script: |
+          npx cap sync ios
+      - name: Build unsigned .app
+        script: |
+          xcodebuild -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CONFIGURATION_BUILD_DIR=build
+      - name: Package into unsigned .ipa
+        script: |
+          mkdir -p Payload
+          cp -r build/App.app Payload/
+          zip -r NineGame.ipa Payload
+    artifacts:
+      - NineGame.ipa
